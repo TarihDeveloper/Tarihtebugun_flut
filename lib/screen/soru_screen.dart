@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:share_plus/share_plus.dart';
 import '../models/soru.dart';
 import '../data/repositories/soru_repository.dart';
 import '../data/ads_manager.dart';
@@ -137,6 +138,31 @@ class _SoruScreenState extends State<SoruScreen> {
                       Row(
                         children: [
                           const Spacer(),
+                          // EKLENEN PAYLAŞ BUTONU
+                          Container(
+                            margin: const EdgeInsets.only(right: 12),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFF6A1B9A),
+                              borderRadius: BorderRadius.circular(18),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withOpacity(0.15),
+                                  blurRadius: 10,
+                                  offset: const Offset(0, 4),
+                                ),
+                              ],
+                            ),
+                            child: IconButton(
+                              onPressed: () {
+                                Share.share(
+                                    "Tarih Bilgini Sına! 🏛️\n\nSoru: ${soru.soruMetni}\n\nSence cevap hangisi? Öğrenmek için 'Tarihte Bugün Neler Var?' uygulamasını incele!");
+                              },
+                              icon: const Icon(
+                                Icons.ios_share_rounded,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ),
                           Container(
                             decoration: BoxDecoration(
                               color: const Color(0xFF6A1B9A),
